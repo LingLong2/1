@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苏州军瑞运输有限公司</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a365d',
+                        secondary: '#2d6a4f',
+                        accent: '#d97706',
+                        light: '#f8fafc',
+                        dark: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-overlay {
+                background-color: rgba(0, 0, 0, 0.6);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-primary text-white shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-truck text-2xl"></i>
+                    <span class="text-xl font-bold">苏州军瑞运输</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-accent transition-all-300 font-medium">首页</a>
+                    <a href="#about" class="hover:text-accent transition-all-300 font-medium">关于我们</a>
+                    <a href="#services" class="hover:text-accent transition-all-300 font-medium">业务范围</a>
+                    <a href="#fleet" class="hover:text-accent transition-all-300 font-medium">车队与人员</a>
+                    <a href="#partners" class="hover:text-accent transition-all-300 font-medium">合作伙伴</a>
+                    <a href="#culture" class="hover:text-accent transition-all-300 font-medium">企业文化</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="focus:outline-none">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="md:hidden hidden pt-4 pb-2">
+                <a href="#home" class="block py-2 hover:text-accent transition-all-300">首页</a>
+                <a href="#about" class="block py-2 hover:text-accent transition-all-300">关于我们</a>
+                <a href="#services" class="block py-2 hover:text-accent transition-all-300">业务范围</a>
+                <a href="#fleet" class="block py-2 hover:text-accent transition-all-300">车队与人员</a>
+                <a href="#partners" class="block py-2 hover:text-accent transition-all-300">合作伙伴</a>
+                <a href="#culture" class="block py-2 hover:text-accent transition-all-300">企业文化</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页横幅 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://p3-doubao-search-sign.byteimg.com/labis/dbcd05584f83bcf077465e9f7f368227~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792910943&x-signature=aVpeUIWNJYG0DkZYONHIJQ7wY%2Fs%3D" 
+                 alt="码头集装箱" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-overlay"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 text-shadow" data-aos="fade-up" data-aos-delay="100">
+                苏州军瑞运输有限公司
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto text-shadow" data-aos="fade-up" data-aos-delay="200">
+                专业从事货物装卸和短途运输的物流服务提供商
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="300">
+                <a href="#about" class="bg-secondary hover:bg-opacity-90 text-white font-medium py-3 px-6 rounded-lg transition-all-300">
+                    了解更多
+                </a>
+                <a href="#contact" class="bg-accent hover:bg-opacity-90 text-white font-medium py-3 px-6 rounded-lg transition-all-300">
+                    联系我们
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-0 right-0 text-center">
+            <a href="#about" class="text-white animate-bounce inline-block">
+                <i class="fa fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4" data-aos="fade-up">关于我们</h2>
+                <div class="w-24 h-1 bg-accent mx-auto" data-aos="fade-up" data-aos-delay="100"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-secondary mb-4">公司简介</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        苏州军瑞运输有限公司成立于2013年，是经交通部门批准的专业物流公司。公司主要从事货物装卸和短途运输业务，拥有120名专业员工，为客户提供高效、安全、可靠的物流服务。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        公司位于太仓港港口开发区北环路1号，地理位置优越，交通便利。多年来，公司凭借专业的服务团队和完善的管理体系，与多家知名企业建立了长期稳定的合作关系。
+                    </p>
+                    <div class="flex flex-wrap gap-6 mt-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-truck text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">专业车队</h4>
+                                <p class="text-sm text-gray-600">现代化运输车辆</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-users text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">专业团队</h4>
+                                <p class="text-sm text-gray-600">120名专业员工</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4">
+                                <i class="fa fa-handshake-o text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">优质服务</h4>
+                                <p class="text-sm text-gray-600">客户满意至上</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl" data-aos="fade-left">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/907493698837544969~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792910943&x-signature=%2BrY8E1EHgW8Gpf2HpSkfB7Ug78w%3D" 
+                         alt="集装箱码头" 
+                         class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 业务范围 -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4" data-aos="fade-up">业务范围</h2>
+                <div class="w-24 h-1 bg-accent mx-auto" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-gray-600 mt-6 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    我们提供全方位的物流装卸和短途运输服务，满足客户多样化的需求
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 业务项目1 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white mb-6">
+                        <i class="fa fa-ship text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-4">进出口散杂货装卸</h3>
+                    <p class="text-gray-700">
+                        专业提供进出口散杂货的装卸服务，包括粮食、矿石、煤炭等各类散货的高效装卸作业。
+                    </p>
+                </div>
+                
+                <!-- 业务项目2 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white mb-6">
+                        <i class="fa fa-cubes text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-4">集装箱装卸</h3>
+                    <p class="text-gray-700">
+                        提供标准集装箱的装卸服务，配备专业设备和人员，确保集装箱货物的安全高效处理。
+                    </p>
+                </div>
+                
+                <!-- 业务项目3 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white mb-6">
+                        <i class="fa fa-exchange text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-4">散集互改作业</h3>
+                    <p class="text-gray-700">
+                        提供散货改集装箱、集装箱改散货的转换作业，满足不同运输方式的需求转换。
+                    </p>
+                </div>
+                
+                <!-- 业务项目4 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white mb-6">
+                        <i class="fa fa-car text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-4">出口车辆装卸</h3>
+                    <p class="text-gray-700">
+                        专业提供出口车辆的装卸服务，包括轿车、卡车等各类车辆的安全装卸作业。
+                    </p>
+                </div>
+                
+                <!-- 业务项目5 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white mb-6">
+                        <i class="fa fa-area-chart text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-4">船舶清仓</h3>
+                    <p class="text-gray-700">
+                        提供船舶货仓清理服务，确保货仓干净整洁，符合下一次装载要求。
+                    </p>
+                </div>
+                
+                <!-- 业务项目6 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white mb-6">
+                        <i class="fa fa-industry text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-4">锂矿等矿物卸船装箱</h3>
+                    <p class="text-gray-700">
+                        专业提供锂矿等贵重矿物的卸船和装箱服务，确保矿物的安全处理和运输。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <img src="1.jpg" 
+                     alt="货物装卸" 
+                     class="rounded-lg shadow-xl max-w-full h-auto mx-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- 车队与人员 -->
+    <section id="fleet" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4" data-aos="fade-up">车队与人员</h2>
+                <div class="w-24 h-1 bg-accent mx-auto" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-gray-600 mt-6 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    我们拥有专业的车队和经验丰富的员工团队，为客户提供高质量的物流服务
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-secondary mb-4">车队配置</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        公司拥有一支现代化的运输车队，包括各种类型的卡车和专用车辆，满足不同货物的运输需求。所有车辆均定期维护保养，确保运输安全和效率。
+                    </p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>重型卡车：用于大型货物运输</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>中型卡车：用于中等规模货物运输</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>专用车辆：用于特殊货物运输</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-3"></i>
+                            <span>装卸设备：包括叉车、起重机等专业设备</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl" data-aos="fade-left">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/e6d284ae12838a873681fe070e30ed2b~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792910943&x-signature=BsxzK2wgBaeFq8JSGJW6EzopSJU%3D" 
+                         alt="物流车辆" 
+                         class="w-full h-auto">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 rounded-lg overflow-hidden shadow-xl" data-aos="fade-right">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/20c5234a4cc084234906676db1780317~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792910943&x-signature=D1J5zRJoWNpdyPmEFams27ZhME8%3D" 
+                         alt="物流车队" 
+                         class="w-full h-auto">
+                </div>
+                <div class="order-1 md:order-2" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold text-secondary mb-4">人员配置</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        公司拥有120名专业员工，包括管理人员、办公室人员和一线操作人员。所有员工均经过专业培训，具备丰富的物流行业经验。
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold text-primary mb-2">6人</div>
+                            <div class="text-gray-600">办公室人员</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold text-primary mb-2">5人</div>
+                            <div class="text-gray-600">管理人员</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold text-primary mb-2">120人</div>
+                            <div class="text-gray-600">员工总数</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">
+                        我们注重员工培训和技能提升，定期组织专业培训和安全培训，确保员工具备专业的操作技能和安全意识。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 合作伙伴 -->
+    <section id="partners" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4" data-aos="fade-up">合作伙伴</h2>
+                <div class="w-24 h-1 bg-accent mx-auto" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-gray-600 mt-6 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    我们与多家知名企业建立了长期稳定的合作关系，共同为客户提供优质的物流服务
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 合作伙伴1 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mx-auto mb-6">
+                        <i class="fa fa-building text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-2">舟山保税区码头</h3>
+                    <p class="text-gray-700">
+                        长期合作的重要港口伙伴，提供高效的港口物流服务支持。
+                    </p>
+                </div>
+                
+                <!-- 合作伙伴2 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mx-auto mb-6">
+                        <i class="fa fa-globe text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-2">苏州龙达国际货运代理有限公司</h3>
+                    <p class="text-gray-700">
+                        专业的国际货运代理合作伙伴，为我们提供全球物流网络支持。
+                    </p>
+                </div>
+                
+                <!-- 合作伙伴3 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mx-auto mb-6">
+                        <i class="fa fa-truck text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-2">大洋物流公司</h3>
+                    <p class="text-gray-700">
+                        资深物流合作伙伴，共同为客户提供全方位的物流解决方案。
+                    </p>
+                </div>
+                
+                <!-- 合作伙伴4 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-20 h-20 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mx-auto mb-6">
+                        <i class="fa fa-ship text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-2">美锦码头</h3>
+                    <p class="text-gray-700">
+                        重要的码头合作伙伴，为我们提供优质的港口装卸服务支持。
+                    </p>
+                </div>
+                
+                <!-- 合作伙伴5 -->
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center transition-all-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-20 h-20 bg-primary bg-opacity-10 rounded-full flex items-center justify-center text-primary mx-auto mb-6">
+                        <i class="fa fa-industry text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-2">鑫海码头</h3>
+                    <p class="text-gray-700">
+                        专业的码头运营商，为我们提供高效的货物装卸服务支持。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <img src="https://p26-doubao-search-sign.byteimg.com/labis/f4d40b3009e98f83813bfcdcfadbf11d~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792910943&x-signature=dqk6hHSd8vd308uWXxJ1VdG7IR4%3D" 
+                     alt="码头合作" 
+                     class="rounded-lg shadow-xl max-w-full h-auto mx-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- 企业文化 -->
+    <section id="culture" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4" data-aos="fade-up">企业文化</h2>
+                <div class="w-24 h-1 bg-accent mx-auto" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-gray-600 mt-6 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    我们秉承"安全、高效、诚信、创新"的企业理念，致力于为客户提供最优质的物流服务
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-secondary mb-4">企业理念</h3>
+                    <div class="space-y-6">
+                        <div class="flex">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                <i class="fa fa-shield text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">安全第一</h4>
+                                <p class="text-gray-700">
+                                    我们始终将安全放在首位，确保货物和人员的安全，为客户提供可靠的物流服务。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                <i class="fa fa-bolt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">高效服务</h4>
+                                <p class="text-gray-700">
+                                    我们追求高效的服务质量，通过优化流程和资源配置，提高物流效率，降低客户成本。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                <i class="fa fa-handshake-o text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">诚信经营</h4>
+                                <p class="text-gray-700">
+                                    我们坚持诚信经营的原则，诚实守信，言出必行，与客户建立长期稳定的合作关系。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                <i class="fa fa-lightbulb-o text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">创新发展</h4>
+                                <p class="text-gray-700">
+                                    我们不断创新，引进先进技术和管理方法，提升服务质量，满足客户不断变化的需求。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl" data-aos="fade-left">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1067642154450026502~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792910943&x-signature=v0D0hQ6UQL9%2F%2BLSkrPP1xPZTJrw%3D" 
+                         alt="企业文化" 
+                         class="w-full h-auto">
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-8 shadow-lg" data-aos="fade-up">
+                <h3 class="text-2xl font-bold text-secondary mb-6 text-center">企业使命</h3>
+                <p class="text-gray-700 text-center max-w-3xl mx-auto leading-relaxed">
+                    我们致力于成为最值得信赖的物流服务提供商，通过专业的服务和创新的解决方案，帮助客户降低物流成本，提高物流效率，实现互利共赢的合作关系。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">联系我们</h2>
+                <div class="w-24 h-1 bg-accent mx-auto" data-aos="fade-up" data-aos-delay="100"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6">联系方式</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-phone text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">联系电话</h4>
+                                <p>13776295930</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-envelope text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">电子邮箱</h4>
+                                <p>3082953421@qq.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-map-marker text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">公司地址</h4>
+                                <p>太仓港港口开发区北环路1号</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-lg overflow-hidden shadow-xl" data-aos="fade-left">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1544271399967916034~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1792910943&x-signature=K2nbd%2FQOTSqV3sfWRWP54s90q7A%3D" 
+                         alt="联系我们" 
+                         class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-truck text-xl"></i>
+                        <span class="text-lg font-bold">苏州军瑞运输</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">专业物流服务提供商</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#home" class="text-gray-400 hover:text-white transition-all-300">首页</a>
+                    <a href="#about" class="text-gray-400 hover:text-white transition-all-300">关于我们</a>
+                    <a href="#services" class="text-gray-400 hover:text-white transition-all-300">业务范围</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-all-300">联系我们</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 苏州军瑞运输有限公司. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-opacity-90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all-300 opacity-0 invisible">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // 初始化AOS动画
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        // 关闭移动端菜单
+                        mobileMenu.classList.add('hidden');
+                        
+                        // 滚动到目标位置
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // 返回顶部按钮
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
